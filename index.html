@@ -469,6 +469,54 @@
             flex-wrap: wrap;
         }
 
+/* ========================================
+   СЕТКА ПРАКТИЧЕСКОГО ОПЫТА
+======================================== */
+
+#experience .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+#experience .portfolio-card {
+    background: #ffffff;
+    border: 1px solid #e2eaf0;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+#experience .portfolio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(15, 35, 60, 0.10);
+}
+
+#experience .portfolio-image {
+    min-height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf5f7;
+    font-size: 36px;
+}
+
+#experience .portfolio-info {
+    padding: 22px;
+}
+
+#experience .portfolio-info h3 {
+    margin-bottom: 12px;
+    color: #14253b;
+}
+
+#experience .portfolio-info p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
         /* ==========================================
            11. АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ И ПЛАНШЕТЫ
            ========================================== */
