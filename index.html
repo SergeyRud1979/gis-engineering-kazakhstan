@@ -1,0 +1,876 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Настройки отображения сайта на телефонах -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Название сайта во вкладке браузера -->
+    <title>GIS Engineering Kazakhstan | Частный специалист</title>
+
+    <!-- Описание сайта для поисковых систем -->
+    <meta name="description" content="GIS Engineering Kazakhstan — инженерные, экологические и геоинформационные услуги частного специалиста в Казахстане.">
+
+    <style>
+        /* ==========================================
+           1. ОСНОВНЫЕ НАСТРОЙКИ И ЦВЕТА САЙТА
+           ========================================== */
+
+        :root {
+            --dark: #101e32;
+            --dark2: #172b43;
+            --blue: #176b91;
+            --cyan: #35c4bd;
+            --light: #f3f7fa;
+            --white: #ffffff;
+            --text: #25364a;
+            --muted: #718096;
+        }
+
+        /* Убираем стандартные отступы браузера */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* ==========================================
+           2. ВЕРХНЕЕ МЕНЮ
+           ========================================== */
+
+        header {
+            background: var(--dark);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #294057;
+        }
+
+        .navbar {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--cyan);
+        }
+
+        .menu {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .menu a {
+            color: #d5e0e9;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            color: var(--cyan);
+        }
+
+        /* ==========================================
+           3. ГЛАВНЫЙ ЭКРАН
+           ========================================== */
+
+        .hero {
+            min-height: 570px;
+            background:
+                radial-gradient(circle at 80% 40%, #176b91 0%, transparent 35%),
+                linear-gradient(120deg, #101e32, #173b55);
+            color: white;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 760px;
+            padding: 90px 0;
+        }
+
+        .hero-label {
+            color: var(--cyan);
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 60px);
+            line-height: 1.12;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--cyan);
+        }
+
+        .hero p {
+            color: #d0dce7;
+            font-size: 18px;
+            max-width: 650px;
+            margin-bottom: 35px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 15px 28px;
+            background: var(--cyan);
+            color: var(--dark);
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .button-outline {
+            display: inline-block;
+            padding: 14px 27px;
+            border: 1px solid #a8c8d5;
+            color: white;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+
+        /* ==========================================
+           4. ОБЩИЕ НАСТРОЙКИ РАЗДЕЛОВ
+           ========================================== */
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-label {
+            color: var(--blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 35px;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            max-width: 720px;
+            color: var(--muted);
+            margin-bottom: 40px;
+        }
+
+        /* ==========================================
+           5. РАЗДЕЛ ОБО МНЕ
+           ========================================== */
+
+        .about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 18px;
+            color: #536477;
+        }
+
+        .about-panel {
+            background: var(--dark);
+            padding: 35px;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .about-panel h3 {
+            color: var(--cyan);
+            margin-bottom: 20px;
+        }
+
+        .about-panel div {
+            padding: 12px 0;
+            border-bottom: 1px solid #34485e;
+        }
+
+        /* ==========================================
+           6. НАПРАВЛЕНИЯ УСЛУГ
+           ========================================== */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #e5edf2;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px #142b4215;
+            border-color: var(--cyan);
+        }
+
+        .service-icon {
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* ==========================================
+           7. ПОРТФОЛИО И ПРОЕКТЫ
+           ========================================== */
+
+        .portfolio {
+            background: white;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .portfolio-card {
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--light);
+            border: 1px solid #e4ebf0;
+        }
+
+        .portfolio-image {
+            height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            background: linear-gradient(135deg, #12314c, #187d94);
+            color: white;
+        }
+
+        .portfolio-info {
+            padding: 23px;
+        }
+
+        .portfolio-info h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .portfolio-info p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* ==========================================
+           8. ПРЕИМУЩЕСТВА РАБОТЫ
+           ========================================== */
+
+        .advantages {
+            background: var(--dark);
+            color: white;
+        }
+
+        .advantages .section-title {
+            color: white;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .advantage {
+            border-left: 3px solid var(--cyan);
+            padding-left: 20px;
+        }
+
+        .advantage h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .advantage p {
+            color: #b7c6d5;
+            font-size: 14px;
+        }
+
+        /* ==========================================
+           9. КОНТАКТЫ
+           ========================================== */
+
+        .contacts {
+            background: #eaf1f5;
+        }
+
+        .contacts-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 750px;
+        }
+
+        .contacts-box p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        /* ==========================================
+           10. НИЖНЯЯ ЧАСТЬ САЙТА
+           ========================================== */
+
+        footer {
+            background: #0b1727;
+            color: #a9b8c8;
+            padding: 30px 0;
+            font-size: 13px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* ==========================================
+           11. АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ И ПЛАНШЕТЫ
+           ========================================== */
+
+        @media (max-width: 900px) {
+            .services-grid,
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .advantages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                padding: 18px 0;
+            }
+
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .menu a {
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 500px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .services-grid,
+            .portfolio-grid,
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .button-outline {
+                margin: 15px 0 0;
+            }
+
+            .contacts-box {
+                padding: 25px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ==========================================
+         ВЕРХНЕЕ МЕНЮ САЙТА
+         ========================================== -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="#home" class="logo">
+                GIS <span>ENGINEERING</span>
+            </a>
+
+            <nav>
+                <ul class="menu">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#portfolio">Проекты</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- ==========================================
+         ГЛАВНЫЙ ЭКРАН
+         ========================================== -->
+
+    <section class="hero" id="home">
+        <div class="container">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    GIS Engineering Kazakhstan
+                </div>
+
+                <h1>
+                    Инженерные решения
+                    <span>на основе геоданных</span>
+                </h1>
+
+                <p>
+                    Частный специалист в области GIS,
+                    инженерной экологии и природопользования.
+                    Геоинформационные исследования, картография,
+                    гидрология и подготовка проектных материалов.
+                </p>
+
+                <a href="#services" class="button">
+                    Направления деятельности
+                </a>
+
+                <a href="#contacts" class="button-outline">
+                    Связаться
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         ИНФОРМАЦИЯ О СПЕЦИАЛИСТЕ
+         ========================================== -->
+
+    <section class="about" id="about">
+        <div class="container">
+
+            <div class="about-grid">
+
+                <div class="about-text">
+
+                    <div class="section-label">О специалисте</div>
+
+                    <h2 class="section-title">
+                        Инженерный подход к решению задач
+                    </h2>
+
+                    <p>
+                        GIS Engineering Kazakhstan — персональный
+                        профессиональный проект, объединяющий
+                        направления геоинформационных исследований,
+                        инженерной экологии, гидрологии и
+                        природопользования.
+                    </p>
+
+                    <p>
+                        Основное направление работы — подготовка
+                        качественных картографических, аналитических
+                        и проектных материалов для решения
+                        инженерных и экологических задач.
+                    </p>
+
+                    <p>
+                        Работаю с пространственными данными,
+                        цифровыми моделями рельефа, спутниковыми
+                        материалами, векторной картографией
+                        и результатами природных исследований.
+                    </p>
+
+                </div>
+
+                <div class="about-panel">
+
+                    <h3>Профессиональные направления</h3>
+
+                    <div>Геоинформационные системы (GIS)</div>
+                    <div>Инженерная экология</div>
+                    <div>Гидрология и водные объекты</div>
+                    <div>Природопользование</div>
+                    <div>Картография и пространственный анализ</div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         НАПРАВЛЕНИЯ УСЛУГ
+         ========================================== -->
+
+    <section id="services">
+        <div class="container">
+
+            <div class="section-label">Чем могу помочь</div>
+
+            <h2 class="section-title">
+                Направления деятельности
+            </h2>
+
+            <p class="section-description">
+                Выполнение инженерных, аналитических,
+                картографических и консультационных работ
+                по индивидуальным заданиям.
+            </p>
+
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div class="service-icon">🌍</div>
+                    <h3>GIS и картография</h3>
+                    <p>
+                        Создание тематических карт, цифровизация,
+                        пространственный анализ, обработка
+                        геоданных, подготовка KML и GeoPackage.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🌿</div>
+                    <h3>Экология</h3>
+                    <p>
+                        Подготовка экологических материалов,
+                        аналитические исследования, оценка
+                        состояния природных компонентов.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💧</div>
+                    <h3>Гидрология</h3>
+                    <p>
+                        Исследование водных объектов,
+                        гидрологический анализ, подготовка
+                        материалов по водоохранным зонам и полосам.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🗺️</div>
+                    <h3>Пространственный анализ</h3>
+                    <p>
+                        Анализ рельефа, водосборных бассейнов,
+                        земельных участков, природных территорий
+                        и пространственных взаимосвязей.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Сметы и расчёты</h3>
+                    <p>
+                        Подготовка расчётных таблиц,
+                        сметных материалов, объёмов работ
+                        и технических обоснований.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📑</div>
+                    <h3>Биологические обоснования</h3>
+                    <p>
+                        Подготовка материалов биологических
+                        исследований и обоснований
+                        в пределах профессиональной компетенции.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         ПОРТФОЛИО
+         Здесь позднее разместим реальные выполненные работы
+         ========================================== -->
+
+    <section class="portfolio" id="portfolio">
+
+        <div class="container">
+
+            <div class="section-label">Практический опыт</div>
+
+            <h2 class="section-title">
+                Примеры направлений проектов
+            </h2>
+
+            <p class="section-description">
+                Направления работ, которые можно представить
+                в профессиональном портфолио.
+            </p>
+
+            <div class="portfolio-grid">
+
+                <div class="portfolio-card">
+                    <div class="portfolio-image">🗺️</div>
+                    <div class="portfolio-info">
+                        <h3>Геоинформационные проекты</h3>
+                        <p>
+                            Тематическое картографирование,
+                            цифровые модели территории
+                            и пространственные исследования.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="portfolio-image">💧</div>
+                    <div class="portfolio-info">
+                        <h3>Водные объекты</h3>
+                        <p>
+                            Исследование рек и озёр,
+                            картографирование водоохранных
+                            зон и полос.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="portfolio-image">🌱</div>
+                    <div class="portfolio-info">
+                        <h3>Экологические исследования</h3>
+                        <p>
+                            Анализ природных территорий,
+                            растительности, земель
+                            и экологического состояния.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         ПРЕИМУЩЕСТВА
+         ========================================== -->
+
+    <section class="advantages">
+
+        <div class="container">
+
+            <div class="section-label">Подход к работе</div>
+
+            <h2 class="section-title">
+                Основные принципы
+            </h2>
+
+            <div class="advantages-grid">
+
+                <div class="advantage">
+                    <h3>Индивидуальный подход</h3>
+                    <p>
+                        Каждая задача рассматривается
+                        с учётом её особенностей.
+                    </p>
+                </div>
+
+                <div class="advantage">
+                    <h3>Точность данных</h3>
+                    <p>
+                        Внимание к координатам,
+                        расчётам и картографическим материалам.
+                    </p>
+                </div>
+
+                <div class="advantage">
+                    <h3>Практический результат</h3>
+                    <p>
+                        Подготовка материалов,
+                        ориентированных на конкретную задачу.
+                    </p>
+                </div>
+
+                <div class="advantage">
+                    <h3>Комплексный анализ</h3>
+                    <p>
+                        Совмещение инженерных,
+                        экологических и GIS-подходов.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         КОНТАКТЫ
+         Реальные контактные данные добавим отдельно
+         ========================================== -->
+
+    <section class="contacts" id="contacts">
+
+        <div class="container">
+
+            <div class="section-label">Обратная связь</div>
+
+            <h2 class="section-title">
+                Обсудим вашу задачу
+            </h2>
+
+            <div class="contacts-box">
+
+                <p>
+                    Если вам необходимы геоинформационные,
+                    инженерные, экологические или
+                    картографические работы, можно обсудить
+                    задачу и определить возможный формат сотрудничества.
+                </p>
+
+                <p>
+                    GIS Engineering Kazakhstan —
+                    персональная профессиональная деятельность
+                    в области инженерии и природопользования.
+                </p>
+
+                <p>
+                    <strong>Контактные данные будут добавлены
+                    после настройки каналов связи.</strong>
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         ПОДВАЛ САЙТА
+         ========================================== -->
+
+    <footer>
+        <div class="container footer-content">
+
+            <div>
+                GIS Engineering Kazakhstan
+            </div>
+
+            <div>
+                Частный специалист | Казахстан
+            </div>
+
+            <div>
+                © <span id="year"></span> Все права защищены
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+         Небольшой скрипт для автоматического года
+         ========================================== -->
+
+    <script>
+
+        // Автоматически устанавливаем текущий год
+        // в нижней части сайта
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
+
