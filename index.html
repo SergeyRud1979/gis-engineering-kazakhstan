@@ -582,6 +582,17 @@
             }
         }
 
+/* Симметричное расположение карточек услуг */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Центрирование последней карточки */
+.services-grid .service-card:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+}
     </style>
 </head>
 
