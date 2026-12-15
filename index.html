@@ -291,113 +291,8 @@
          Материалы заказчиков без разрешения не публикуются.
          ========================================== -->
 
-    <section class="portfolio" id="portfolio">
-        <div class="container">
 
-            <div class="section-label">Практические возможности</div>
-
-            <h2 class="section-title">
-                Демонстрационные материалы
-            </h2>
-
-            <p class="section-description">
-                Примеры инженерных, геоинформационных
-                и экологических исследований, подготовленных
-                на основе открытых пространственных данных.
-            </p>
-
-            <div class="portfolio-grid">
-
-                <!-- Пример 1: GIS и картография -->
-                <div class="portfolio-card">
-                    <div class="portfolio-image">🗺️</div>
-                    <div class="portfolio-info">
-                        <h3>Геоинформационный анализ</h3>
-                        <p>
-                            Создание тематических карт,
-                            цифровизация объектов, анализ
-                            пространственных данных и рельефа.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Пример 2: гидрологические исследования -->
-                <div class="portfolio-card">
-                    <div class="portfolio-image">💧</div>
-                    <div class="portfolio-info">
-                        <h3>Гидрология и водные объекты</h3>
-                        <p>
-                            Анализ водосборных бассейнов,
-                            исследование речных систем,
-                            картографирование водных объектов.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Пример 3: дистанционное зондирование -->
-                <div class="portfolio-card">
-                    <div class="portfolio-image">🛰️</div>
-                    <div class="portfolio-info">
-                        <h3>Спутниковый мониторинг</h3>
-                        <p>
-                            Анализ NDVI, NDWI и NDMI,
-                            исследование изменений земной
-                            поверхности и растительности.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Пример 4: инженерные расчёты -->
-                <div class="portfolio-card">
-                    <div class="portfolio-image">📊</div>
-                    <div class="portfolio-info">
-                        <h3>Расчёты и моделирование</h3>
-                        <p>
-                            Расчёт объёмов земляных работ,
-                            подготовка сметных таблиц,
-                            инженерные и аналитические расчёты.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Пример 5: экологические исследования -->
-                <div class="portfolio-card">
-                    <div class="portfolio-image">🌿</div>
-                    <div class="portfolio-info">
-                        <h3>Экологические исследования</h3>
-                        <p>
-                            Анализ природных территорий,
-                            оценка растительного покрова,
-                            подготовка биологических материалов.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Пример 6: картографические материалы -->
-                <div class="portfolio-card">
-                    <div class="portfolio-image">📐</div>
-                    <div class="portfolio-info">
-                        <h3>Инженерная картография</h3>
-                        <p>
-                            Подготовка планов, схем,
-                            экспликаций, координатных ведомостей
-                            и пространственных материалов.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Уточнение статуса демонстрационных материалов -->
-            <p style="margin-top:25px; color:#718096; font-size:13px;">
-                Представленные материалы являются демонстрационными
-                примерами профессиональных возможностей и не содержат
-                конфиденциальной документации заказчиков.
-            </p>
-
-        </div>
-    </section>
-
+<style>
         /* ==========================================
            8. ПРЕИМУЩЕСТВА РАБОТЫ
            ========================================== */
@@ -408,7 +303,7 @@
         }
 
         .advantages .section-title {
-            color: #14253b;
+            color: #ffffff;
         }
 
         .advantages-grid {
@@ -636,7 +531,54 @@
 .services-grid .service-card:last-child:nth-child(3n + 1) {
     grid-column: 2;
 }
-    </style>
+
+/* Плиточное расположение демонстрационных материалов */
+#portfolio .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+#portfolio .portfolio-card {
+    background: #ffffff;
+    border: 1px solid #e2eaf0;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#portfolio .portfolio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(15, 35, 60, 0.10);
+}
+
+#portfolio .portfolio-image {
+    min-height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf5f7;
+    font-size: 36px;
+}
+
+#portfolio .portfolio-info {
+    padding: 22px;
+}
+
+@media (max-width: 900px) {
+    #portfolio .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #portfolio .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
 </head>
 
 <body>
@@ -994,7 +936,115 @@
             </div>
         </div>
     </section>
+     <!-- ==========================================
+         ДЕМОНСТРАЦИОННЫЕ МАТРИАЛЫ
+         ========================================== -->
+<section class="portfolio" id="portfolio">
+        <div class="container">
 
+            <div class="section-label">Практические возможности</div>
+
+            <h2 class="section-title">
+                Демонстрационные материалы
+            </h2>
+
+            <p class="section-description">
+                Примеры инженерных, геоинформационных
+                и экологических исследований, подготовленных
+                на основе открытых пространственных данных.
+            </p>
+
+            <div class="portfolio-grid">
+
+                <!-- Пример 1: GIS и картография -->
+                <div class="portfolio-card">
+                    <div class="portfolio-image">🗺️</div>
+                    <div class="portfolio-info">
+                        <h3>Геоинформационный анализ</h3>
+                        <p>
+                            Создание тематических карт,
+                            цифровизация объектов, анализ
+                            пространственных данных и рельефа.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Пример 2: гидрологические исследования -->
+                <div class="portfolio-card">
+                    <div class="portfolio-image">💧</div>
+                    <div class="portfolio-info">
+                        <h3>Гидрология и водные объекты</h3>
+                        <p>
+                            Анализ водосборных бассейнов,
+                            исследование речных систем,
+                            картографирование водных объектов.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Пример 3: дистанционное зондирование -->
+                <div class="portfolio-card">
+                    <div class="portfolio-image">🛰️</div>
+                    <div class="portfolio-info">
+                        <h3>Спутниковый мониторинг</h3>
+                        <p>
+                            Анализ NDVI, NDWI и NDMI,
+                            исследование изменений земной
+                            поверхности и растительности.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Пример 4: инженерные расчёты -->
+                <div class="portfolio-card">
+                    <div class="portfolio-image">📊</div>
+                    <div class="portfolio-info">
+                        <h3>Расчёты и моделирование</h3>
+                        <p>
+                            Расчёт объёмов земляных работ,
+                            подготовка сметных таблиц,
+                            инженерные и аналитические расчёты.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Пример 5: экологические исследования -->
+                <div class="portfolio-card">
+                    <div class="portfolio-image">🌿</div>
+                    <div class="portfolio-info">
+                        <h3>Экологические исследования</h3>
+                        <p>
+                            Анализ природных территорий,
+                            оценка растительного покрова,
+                            подготовка биологических материалов.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Пример 6: картографические материалы -->
+                <div class="portfolio-card">
+                    <div class="portfolio-image">📐</div>
+                    <div class="portfolio-info">
+                        <h3>Инженерная картография</h3>
+                        <p>
+                            Подготовка планов, схем,
+                            экспликаций, координатных ведомостей
+                            и пространственных материалов.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Уточнение статуса демонстрационных материалов -->
+            <p style="margin-top:25px; color:#718096; font-size:13px;">
+                Представленные материалы являются демонстрационными
+                примерами профессиональных возможностей и не содержат
+                конфиденциальной документации заказчиков.
+            </p>
+
+        </div>
+    </section>
 
     <!-- ==========================================
          КОНТАКТЫ
@@ -1076,6 +1126,7 @@
 </div>
 
     </section>
+
 
 
     <!-- ==========================================
